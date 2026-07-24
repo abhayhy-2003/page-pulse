@@ -1,0 +1,31 @@
+package com.abhay.pagepulse.controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.abhay.pagepulse.dto.AuditRequest;
+import com.abhay.pagepulse.dto.AuditResponse;
+import com.abhay.pagepulse.service.AuditService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api")
+public class AuditController {
+
+    private final AuditService auditService;
+
+    public AuditController(AuditService auditService) {
+        this.auditService = auditService;
+    }
+
+    @PostMapping("/audit")
+    public AuditResponse audit(@Valid @RequestBody AuditRequest request) {
+
+        return auditService.audit(request.getUrl());
+
+    }
+
+}
