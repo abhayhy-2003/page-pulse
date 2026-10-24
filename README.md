@@ -56,4 +56,3 @@ Server:
 http://localhost:8080
 ```
 
-Built for Digital Heroes Training Task
